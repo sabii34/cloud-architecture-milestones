@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Architecture Milestones - 5 Projects to Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #06b6d4;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .skill-badge {
+            background: linear-gradient(135deg, var(--accent), #0891b2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .complexity-indicator {
+            display: flex;
+            gap: 0.25rem;
+            align-items: center;
+        }
+        
+        .complexity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+        
+        .complexity-dot.active {
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .project-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                    Cloud Architecture
+                    <span class="block gradient-text text-white">Milestones</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-8">
+                    Five strategic projects to transform you into a world-class cloud architect
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 text-sm">
+                    <div class="skill-badge">Multi-Cloud Mastery</div>
+                    <div class="skill-badge">Security Architecture</div>
+                    <div class="skill-badge">DevOps Integration</div>
+                    <div class="skill-badge">Cost Optimization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Your Journey to Cloud Architecture Excellence</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    These five milestone projects are carefully designed to build upon each other, taking you from foundational cloud concepts to advanced multi-cloud architecture mastery. Each project represents a critical skill area that modern cloud architects must possess.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Progressive Learning</h3>
+                        <p class="text-sm text-gray-600">Each project builds on previous skills</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tools text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Hands-On Practice</h3>
+                        <p class="text-sm text-gray-600">Real-world scenarios and implementations</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Industry Recognition</h3>
+                        <p class="text-sm text-gray-600">Portfolio projects that showcase expertise</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Milestones -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Five Milestone Projects</h2>
+                
+                <!-- Project 1: Foundation -->
+                <div class="project-card card-hover mb-8">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">MILESTONE 1</span>
+                                <div class="complexity-indicator">
+                                    <span class="text-sm text-gray-600 mr-2">Complexity:</span>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Cloud Foundation & Migration</h3>
+                            <p class="text-gray-600 mb-4">Build your first cloud infrastructure by migrating a traditional three-tier web application to AWS. Learn core services, networking, and security fundamentals.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-cloud-upload-alt text-2xl text-blue-600"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Learning Objectives</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Master AWS core services (EC2, S3, RDS, VPC)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Implement secure network architecture
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Configure auto-scaling and load balancing
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Set up monitoring and alerting
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Project Scope</h4>
+                            <div class="space-y-3">
+                                <div class="timeline-item">
+                                    <div class="font-medium">Assessment Phase</div>
+                                    <div class="text-sm text-gray-600">Analyze existing application architecture</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Migration Planning</div>
+                                    <div class="text-sm text-gray-600">Design cloud architecture and migration strategy</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Implementation</div>
+                                    <div class="text-sm text-gray-600">Execute migration with zero downtime</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Optimization</div>
+                                    <div class="text-sm text-gray-600">Fine-tune performance and costs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack mb-6">
+                        <div class="tech-item">AWS</div>
+                        <div class="tech-item">EC2</div>
+                        <div class="tech-item">S3</div>
+                        <div class="tech-item">RDS</div>
+                        <div class="tech-item">CloudWatch</div>
+                        <div class="tech-item">Terraform</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="milestone1.html" class="btn-primary">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Start Milestone 1
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: DevOps -->
+                <div class="project-card card-hover mb-8">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">MILESTONE 2</span>
+                                <div class="complexity-indicator">
+                                    <span class="text-sm text-gray-600 mr-2">Complexity:</span>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">DevOps Pipeline & Automation</h3>
+                            <p class="text-gray-600 mb-4">Transform your cloud infrastructure with automated CI/CD pipelines, Infrastructure as Code, and container orchestration using Kubernetes.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-cogs text-2xl text-purple-600"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Learning Objectives</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Master Infrastructure as Code (Terraform, Ansible)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Implement CI/CD with Jenkins/GitLab CI
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Containerize applications with Docker
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Orchestrate with Kubernetes (EKS)
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Key Deliverables</h4>
+                            <div class="space-y-3">
+                                <div class="timeline-item">
+                                    <div class="font-medium">Automated Infrastructure</div>
+                                    <div class="text-sm text-gray-600">100% IaC with Terraform modules</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">CI/CD Pipeline</div>
+                                    <div class="text-sm text-gray-600">Automated testing and deployment</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Container Platform</div>
+                                    <div class="text-sm text-gray-600">Kubernetes cluster with monitoring</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">GitOps Workflow</div>
+                                    <div class="text-sm text-gray-600">Declarative cluster management</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack mb-6">
+                        <div class="tech-item">Terraform</div>
+                        <div class="tech-item">Docker</div>
+                        <div class="tech-item">Kubernetes</div>
+                        <div class="tech-item">Jenkins</div>
+                        <div class="tech-item">Ansible</div>
+                        <div class="tech-item">Helm</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="milestone2.html" class="btn-primary">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Start Milestone 2
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Security -->
+                <div class="project-card card-hover mb-8">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">MILESTONE 3</span>
+                                <div class="complexity-indicator">
+                                    <span class="text-sm text-gray-600 mr-2">Complexity:</span>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot"></div>
+                                    <div class="complexity-dot"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Zero-Trust Security Architecture</h3>
+                            <p class="text-gray-600 mb-4">Design and implement comprehensive security architecture with identity management, encryption, network segmentation, and compliance frameworks.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-shield-alt text-2xl text-red-600"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Security Framework</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Implement Zero-Trust network architecture
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Configure IAM with MFA and RBAC
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    End-to-end encryption (at rest & in transit)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Security monitoring and incident response
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Compliance & Governance</h4>
+                            <div class="space-y-3">
+                                <div class="timeline-item">
+                                    <div class="font-medium">Security Policies</div>
+                                    <div class="text-sm text-gray-600">Define and implement security baselines</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Audit Trail</div>
+                                    <div class="text-sm text-gray-600">Comprehensive logging and monitoring</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Compliance Framework</div>
+                                    <div class="text-sm text-gray-600">SOC2, GDPR, HIPAA compliance</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Incident Response</div>
+                                    <div class="text-sm text-gray-600">Automated threat detection & response</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack mb-6">
+                        <div class="tech-item">AWS IAM</div>
+                        <div class="tech-item">AWS KMS</div>
+                        <div class="tech-item">CloudTrail</div>
+                        <div class="tech-item">GuardDuty</div>
+                        <div class="tech-item">WAF</div>
+                        <div class="tech-item">Security Hub</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="milestone3.html" class="btn-primary">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Start Milestone 3
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Multi-Cloud -->
+                <div class="project-card card-hover mb-8">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">MILESTONE 4</span>
+                                <div class="complexity-indicator">
+                                    <span class="text-sm text-gray-600 mr-2">Complexity:</span>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Multi-Cloud Architecture</h3>
+                            <p class="text-gray-600 mb-4">Design resilient multi-cloud architecture across AWS, Azure, and GCP. Implement cloud-agnostic solutions with centralized management and cost optimization.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-network-wired text-2xl text-indigo-600"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Multi-Cloud Strategy</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Design cross-cloud networking & connectivity
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Implement cloud-agnostic IaC with Terraform
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Set up cross-cloud monitoring & alerting
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Optimize costs across multiple providers
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Architecture Patterns</h4>
+                            <div class="space-y-3">
+                                <div class="timeline-item">
+                                    <div class="font-medium">Cloud Brokerage</div>
+                                    <div class="text-sm text-gray-600">Intelligent workload distribution</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Disaster Recovery</div>
+                                    <div class="text-sm text-gray-600">Cross-cloud failover mechanisms</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Data Synchronization</div>
+                                    <div class="text-sm text-gray-600">Real-time cross-cloud data sync</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Unified Management</div>
+                                    <div class="text-sm text-gray-600">Single pane of glass for all clouds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack mb-6">
+                        <div class="tech-item">AWS</div>
+                        <div class="tech-item">Azure</div>
+                        <div class="tech-item">GCP</div>
+                        <div class="tech-item">Terraform</div>
+                        <div class="tech-item">Consul</div>
+                        <div class="tech-item">Vault</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="milestone4.html" class="btn-primary">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Start Milestone 4
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Enterprise -->
+                <div class="project-card card-hover">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">MILESTONE 5</span>
+                                <div class="complexity-indicator">
+                                    <span class="text-sm text-gray-600 mr-2">Complexity:</span>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                    <div class="complexity-dot active"></div>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Enterprise Cloud Governance</h3>
+                            <p class="text-gray-600 mb-4">Lead enterprise-wide cloud transformation with advanced governance, FinOps, and architectural decision frameworks. Design for scale, compliance, and innovation.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-crown text-2xl text-purple-600"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Enterprise Capabilities</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Implement cloud governance frameworks
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Design landing zones for enterprise scale
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Establish FinOps and cost management
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-600"></i>
+                                    Create architectural decision records
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Strategic Outcomes</h4>
+                            <div class="space-y-3">
+                                <div class="timeline-item">
+                                    <div class="font-medium">Cloud Center of Excellence</div>
+                                    <div class="text-sm text-gray-600">Establish enterprise cloud standards</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Automated Governance</div>
+                                    <div class="text-sm text-gray-600">Policy-as-code enforcement</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Cost Optimization</div>
+                                    <div class="text-sm text-gray-600">Real-time cost monitoring & optimization</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="font-medium">Innovation Platform</div>
+                                    <div class="text-sm text-gray-600">Self-service cloud capabilities</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack mb-6">
+                        <div class="tech-item">AWS Organizations</div>
+                        <div class="tech-item">Azure Arc</div>
+                        <div class="tech-item">GCP Anthos</div>
+                        <div class="tech-item">ServiceNow</div>
+                        <div class="tech-item">CloudHealth</div>
+                        <div class="tech-item">Apptio</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="milestone5.html" class="btn-primary">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Start Milestone 5
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Progression -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Skills Progression Matrix</h2>
+                
+                <div class="grid md:grid-cols-5 gap-4 mb-8">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="font-bold text-green-600">1</span>
+                        </div>
+                        <div class="text-sm font-medium">Foundation</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="font-bold text-yellow-600">2</span>
+                        </div>
+                        <div class="text-sm font-medium">Automation</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="font-bold text-red-600">3</span>
+                        </div>
+                        <div class="text-sm font-medium">Security</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="font-bold text-indigo-600">4</span>
+                        </div>
+                        <div class="text-sm font-medium">Multi-Cloud</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="font-bold text-purple-600">5</span>
+                        </div>
+                        <div class="text-sm font-medium">Enterprise</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-32 text-sm font-medium">Cloud Platforms</div>
+                        <div class="flex-1 grid grid-cols-5 gap-2">
+                            <div class="text-center text-xs">AWS Basics</div>
+                            <div class="text-center text-xs">AWS + Containers</div>
+                            <div class="text-center text-xs">Multi-Service</div>
+                            <div class="text-center text-xs">AWS + Azure</div>
+                            <div class="text-center text-xs">All Platforms</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-32 text-sm font-medium">Security</div>
+                        <div class="flex-1 grid grid-cols-5 gap-2">
+                            <div class="text-center text-xs">Basic IAM</div>
+                            <div class="text-center text-xs">Pipeline Security</div>
+                            <div class="text-center text-xs">Zero-Trust</div>
+                            <div class="text-center text-xs">Cross-Cloud</div>
+                            <div class="text-center text-xs">Enterprise</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-32 text-sm font-medium">Automation</div>
+                        <div class="flex-1 grid grid-cols-5 gap-2">
+                            <div class="text-center text-xs">Manual</div>
+                            <div class="text-center text-xs">IaC Basics</div>
+                            <div class="text-center text-xs">Full CI/CD</div>
+                            <div class="text-center text-xs">Multi-Cloud</div>
+                            <div class="text-center text-xs">Self-Service</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Start Your Journey?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                These five milestones will transform you into a cloud architecture expert. Start with Milestone 1 and progress at your own pace.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                    <div class="text-sm opacity-80">Average Completion</div>
+                    <div class="text-2xl font-bold">12-18 months</div>
+                </div>
+                <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                    <div class="text-sm opacity-80">Career Impact</div>
+                    <div class="text-2xl font-bold">$150K+</div>
+                </div>
+                <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                    <div class="text-sm opacity-80">Job Market</div>
+                    <div class="text-2xl font-bold">Growing 35%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                © 2024 Cloud Architecture Milestones. Designed for aspiring cloud architects.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

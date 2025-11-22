@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone 3: Zero-Trust Security Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #06b6d4;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .security-layer {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .security-layer.perimeter {
+            border-color: #ef4444;
+        }
+        
+        .security-layer.network {
+            border-color: #f97316;
+        }
+        
+        .security-layer.identity {
+            border-color: #eab308;
+        }
+        
+        .security-layer.data {
+            border-color: #22c55e;
+        }
+        
+        .security-layer.application {
+            border-color: #3b82f6;
+        }
+        
+        .security-layer:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            height: 100%;
+            width: 60%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .threat-vector {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #fca5a5;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .threat-vector::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Milestones</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-600">Progress:</span>
+                    <div class="progress-bar w-32">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-600">60%</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-16 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-semibold">MILESTONE 3</span>
+                    <span class="text-red-200">•</span>
+                    <span class="text-lg">Advanced Level</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                    Zero-Trust Security
+                    <span class="block">Architecture</span>
+                </h1>
+                <p class="text-xl text-red-100 max-w-3xl mx-auto mb-8">
+                    Design and implement comprehensive security architecture with identity management, encryption, network segmentation, and compliance frameworks.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Duration</div>
+                        <div class="font-bold">3-4 months</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Difficulty</div>
+                        <div class="font-bold">Advanced</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Prerequisites</div>
+                        <div class="font-bold">Cloud + DevOps</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zero-Trust Principles -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Zero-Trust Security Principles</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-shield-alt text-4xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">"Never Trust, Always Verify"</h3>
+                        <p class="text-gray-600">Every access request must be authenticated, authorized, and encrypted regardless of location or user.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-user-shield text-4xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Assume Breach</h3>
+                        <p class="text-gray-600">Design systems with the assumption that security boundaries will be compromised.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-center mb-8">Core Zero-Trust Tenets</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-check text-2xl text-red-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Verify Explicitly</h4>
+                            <p class="text-sm text-gray-600">Always authenticate and authorize based on all available data points</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-lock text-2xl text-orange-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Use Least Privilege</h4>
+                            <p class="text-sm text-gray-600">Limit user access with just-in-time and just-enough-access</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shield-virus text-2xl text-yellow-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Assume Breach</h4>
+                            <p class="text-sm text-gray-600">Minimize blast radius and segment access</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-eye text-2xl text-green-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Monitor Everything</h4>
+                            <p class="text-sm text-gray-600">Continuous monitoring and alerting for anomalies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Architecture Layers -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Defense in Depth Architecture</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <div class="security-layer perimeter">
+                        <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-wall-brick text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Perimeter Security</h3>
+                        <p class="text-gray-600 mb-4">First line of defense against external threats</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Web Application Firewall (WAF)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>DDoS protection</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>CDN security</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-layer network">
+                        <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-network-wired text-2xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Network Security</h3>
+                        <p class="text-gray-600 mb-4">Segmentation and traffic control</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>VPC and subnet isolation</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Security groups and NACLs</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>VPN and private connectivity</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-layer identity">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-shield text-2xl text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Identity & Access</h3>
+                        <p class="text-gray-600 mb-4">Authentication and authorization controls</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Multi-factor authentication (MFA)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Role-based access control (RBAC)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Single sign-on (SSO)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-layer data">
+                        <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lock text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Data Protection</h3>
+                        <p class="text-gray-600 mb-4">Encryption and data security</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Encryption at rest and in transit</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Key management service (KMS)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Data loss prevention (DLP)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-layer application">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-code text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Application Security</h3>
+                        <p class="text-gray-600 mb-4">Secure coding and runtime protection</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Static and dynamic code analysis</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Runtime application protection</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>API security and rate limiting</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-layer">
+                        <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-eye text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Monitoring & Response</h3>
+                        <p class="text-gray-600 mb-4">Detection and incident response</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Security information and event management</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Intrusion detection and prevention</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated incident response</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Vectors & Countermeasures -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Common Threat Vectors & Countermeasures</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="threat-vector">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-secret text-red-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Identity-Based Attacks</h3>
+                                <p class="text-sm text-red-700">Credential theft, privilege escalation</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-red-800">Threats:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Phishing attacks</li>
+                                    <li>• Password spraying</li>
+                                    <li>• Account takeover</li>
+                                    <li>• Insider threats</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-green-800">Countermeasures:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Multi-factor authentication</li>
+                                    <li>• Identity governance</li>
+                                    <li>• Behavioral analytics</li>
+                                    <li>• Zero-standing privileges</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-vector">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-bug text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Application Vulnerabilities</h3>
+                                <p class="text-sm text-red-700">OWASP Top 10, code injection</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-red-800">Threats:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• SQL injection</li>
+                                    <li>• Cross-site scripting</li>
+                                    <li>• Broken authentication</li>
+                                    <li>• Insecure deserialization</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-green-800">Countermeasures:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Static code analysis</li>
+                                    <li>• Web application firewall</li>
+                                    <li>• Input validation</li>
+                                    <li>• Security testing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-vector">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-network-wired text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Network Intrusions</h3>
+                                <p class="text-sm text-red-700">Lateral movement, data exfiltration</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-red-800">Threats:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Malware infections</li>
+                                    <li>• Ransomware attacks</li>
+                                    <li>• Command & control</li>
+                                    <li>• Data theft</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-green-800">Countermeasures:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Network segmentation</li>
+                                    <li>• Endpoint detection</li>
+                                    <li>• Traffic analysis</li>
+                                    <li>• Encryption in transit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-vector">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-database text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Data Breaches</h3>
+                                <p class="text-sm text-red-700">Data leakage, compliance violations</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-red-800">Threats:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Unencrypted data</li>
+                                    <li>• Misconfigured storage</li>
+                                    <li>• Insider access</li>
+                                    <li>• Backup exposure</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm mb-2 text-green-800">Countermeasures:</div>
+                                <ul class="space-y-1 text-sm text-gray-700">
+                                    <li>• Encryption at rest</li>
+                                    <li>• Access controls</li>
+                                    <li>• Data loss prevention</li>
+                                    <li>• Audit logging</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Roadmap -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Security Implementation Roadmap</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">1</div>
+                        <h3 class="text-lg font-bold mb-3">Assessment</h3>
+                        <p class="text-sm text-gray-600 mb-4">Identify assets, threats, and compliance requirements</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-red-50 text-red-700 px-2 py-1 rounded">Risk Analysis</div>
+                            <div class="bg-orange-50 text-orange-700 px-2 py-1 rounded">Compliance Mapping</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Asset Inventory</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">2</div>
+                        <h3 class="text-lg font-bold mb-3">Foundation</h3>
+                        <p class="text-sm text-gray-600 mb-4">Implement basic security controls and monitoring</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-red-50 text-red-700 px-2 py-1 rounded">IAM Policies</div>
+                            <div class="bg-orange-50 text-orange-700 px-2 py-1 rounded">Encryption Setup</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Network Segmentation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">3</div>
+                        <h3 class="text-lg font-bold mb-3">Advanced</h3>
+                        <p class="text-sm text-gray-600 mb-4">Deploy advanced threat detection and response</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-red-50 text-red-700 px-2 py-1 rounded">SIEM Implementation</div>
+                            <div class="bg-orange-50 text-orange-700 px-2 py-1 rounded">Threat Intelligence</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">SOAR Integration</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">4</div>
+                        <h3 class="text-lg font-bold mb-3">Optimization</h3>
+                        <p class="text-sm text-gray-600 mb-4">Continuous improvement and automation</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-red-50 text-red-700 px-2 py-1 rounded">Security Automation</div>
+                            <div class="bg-orange-50 text-orange-700 px-2 py-1 rounded">ML-Based Detection</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Zero-Trust Maturity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Tools -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Security Tools & Technologies</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-red-600">Identity & Access Management</h3>
+                        <div class="space-y-4">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">AWS IAM</div>
+                                <div class="text-sm text-gray-600">Identity and access management for AWS resources</div>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Azure AD</div>
+                                <div class="text-sm text-gray-600">Microsoft's cloud-based identity service</div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Okta</div>
+                                <div class="text-sm text-gray-600">Identity and access management platform</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-blue-600">Monitoring & Detection</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">AWS GuardDuty</div>
+                                <div class="text-sm text-gray-600">Threat detection service</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Splunk</div>
+                                <div class="text-sm text-gray-600">Security information and event management</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Elastic Security</div>
+                                <div class="text-sm text-gray-600">Detection and response platform</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-green-600">Encryption & Secrets</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">AWS KMS</div>
+                                <div class="text-sm text-gray-600">Key management service</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">HashiCorp Vault</div>
+                                <div class="text-sm text-gray-600">Secrets management and protection</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">AWS Secrets Manager</div>
+                                <div class="text-sm text-gray-600">Managed secrets service</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="py-16 bg-gradient-to-r from-red-600 to-orange-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Become a Security Expert</h2>
+                <p class="text-xl mb-8 text-red-100">
+                    Master the art of designing and implementing comprehensive security architectures that protect against modern threats.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://aws.amazon.com/security/" target="_blank" class="btn-primary bg-white text-red-600 hover:bg-gray-100">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Explore AWS Security
+                    </a>
+                    <a href="milestone4.html" class="btn-secondary border-white text-white hover:bg-white hover:text-red-600">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Next: Multi-Cloud Architecture
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                © 2024 Cloud Architecture Milestones. Designed for aspiring cloud architects.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

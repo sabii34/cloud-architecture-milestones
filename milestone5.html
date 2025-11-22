@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone 5: Enterprise Cloud Governance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #06b6d4;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .governance-pillar {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .governance-pillar.cost {
+            border-color: #059669;
+        }
+        
+        .governance-pillar.security {
+            border-color: #dc2626;
+        }
+        
+        .governance-pillar.compliance {
+            border-color: #7c3aed;
+        }
+        
+        .governance-pillar.performance {
+            border-color: #2563eb;
+        }
+        
+        .governance-pillar:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            height: 100%;
+            width: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .mastery-level {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #f59e0b;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mastery-level::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Milestones</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-600">Progress:</span>
+                    <div class="progress-bar w-32">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-600">100%</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-16 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-semibold">MILESTONE 5</span>
+                    <span class="text-purple-200">•</span>
+                    <span class="text-lg">Master Level</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                    Enterprise Cloud
+                    <span class="block">Governance</span>
+                </h1>
+                <p class="text-xl text-purple-100 max-w-3xl mx-auto mb-8">
+                    Lead enterprise-wide cloud transformation with advanced governance, FinOps, and architectural decision frameworks. Design for scale, compliance, and innovation.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Duration</div>
+                        <div class="font-bold">4-6 months</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Difficulty</div>
+                        <div class="font-bold">Master</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Prerequisites</div>
+                        <div class="font-bold">All Previous Milestones</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Capabilities -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Enterprise Cloud Capabilities</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-crown text-2xl text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Cloud Center of Excellence</h3>
+                                <p class="text-gray-600">Establish enterprise cloud standards and best practices</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cloud governance framework development</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Architectural decision records and standards</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cloud adoption and migration strategies</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Innovation and experimentation platforms</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-balance-scale text-2xl text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Policy-as-Code</h3>
+                                <p class="text-gray-600">Automated governance and compliance enforcement</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Infrastructure compliance scanning</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated remediation workflows</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Regulatory compliance automation</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Security policy enforcement</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-2xl text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">FinOps Mastery</h3>
+                                <p class="text-gray-600">Advanced cost optimization and financial management</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Real-time cost monitoring and alerting</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated cost optimization recommendations</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Multi-cloud cost comparison and optimization</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Business unit cost allocation and chargeback</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-rocket text-2xl text-red-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Self-Service Platforms</h3>
+                                <p class="text-gray-600">Empower teams with governed self-service capabilities</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated provisioning workflows</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Service catalog and marketplace</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Template-based deployments</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated compliance validation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FinOps Framework -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">FinOps: Cloud Financial Management</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="governance-pillar cost">
+                        <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Inform</h3>
+                        <p class="text-gray-600 mb-4">Visibility and accountability for cloud costs</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Real-time cost reporting</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Business unit allocation</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Budget tracking and forecasting</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="governance-pillar cost">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cogs text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Optimize</h3>
+                        <p class="text-gray-600 mb-4">Right-sizing and cost reduction strategies</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Resource right-sizing</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Reserved instance management</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Auto-scaling optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="governance-pillar cost">
+                        <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Operate</h3>
+                        <p class="text-gray-600 mb-4">Continuous cost management processes</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cost-aware culture</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Regular cost reviews</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated governance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-center mb-8">FinOps Best Practices</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold mb-4 text-green-600">Cost Optimization Strategies</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-clock text-green-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Schedule-Based Optimization</div>
+                                        <div class="text-xs text-gray-600">Auto-start/stop non-production resources</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-expand-arrows-alt text-blue-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Right-Sizing</div>
+                                        <div class="text-xs text-gray-600">Match resources to actual usage patterns</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-tags text-purple-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Reserved Capacity</div>
+                                        <div class="text-xs text-gray-600">Commit to usage for better pricing</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold mb-4 text-blue-600">Cost Allocation Methods</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-tag text-red-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Resource Tagging</div>
+                                        <div class="text-xs text-gray-600">Cost centers, environments, projects</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-sitemap text-yellow-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Account Structure</div>
+                                        <div class="text-xs text-gray-600">Separate accounts by business unit</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-chart-pie text-green-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Shared Cost Allocation</div>
+                                        <div class="text-xs text-gray-600">Distribute shared infrastructure costs</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Architecture -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Enterprise Architecture Framework</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="step-card">
+                        <h3 class="text-xl font-bold mb-6">Architecture Decision Records</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">ADR Template</div>
+                                <div class="text-sm text-gray-600">
+                                    <div class="mb-2"><strong>Title:</strong> [Short descriptive title]</div>
+                                    <div class="mb-2"><strong>Status:</strong> [Proposed | Accepted | Deprecated]</div>
+                                    <div class="mb-2"><strong>Context:</strong> [Problem and constraints]</div>
+                                    <div class="mb-2"><strong>Decision:</strong> [Chosen solution]</div>
+                                    <div><strong>Consequences:</strong> [Positive and negative impacts]</div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-lightbulb text-blue-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Decision Rationale</div>
+                                        <div class="text-xs text-gray-600">Document the reasoning behind architectural choices</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-balance-scale text-green-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Trade-offs Analysis</div>
+                                        <div class="text-xs text-gray-600">Evaluate alternatives and their implications</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-history text-purple-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Decision History</div>
+                                        <div class="text-xs text-gray-600">Track evolution of architectural decisions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <h3 class="text-xl font-bold mb-6">Landing Zone Architecture</h3>
+                        <div class="space-y-4">
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Multi-Account Strategy</div>
+                                <div class="text-sm text-gray-600">
+                                    Separate accounts by environment, business unit, and workload type for better isolation and cost management
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-shield-alt text-red-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Security Baseline</div>
+                                        <div class="text-xs text-gray-600">Standardized security controls across all accounts</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-network-wired text-blue-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Network Architecture</div>
+                                        <div class="text-xs text-gray-600">Centralized connectivity and network management</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-eye text-green-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Centralized Logging</div>
+                                        <div class="text-xs text-gray-600">Aggregated monitoring and audit capabilities</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mastery Levels -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Enterprise Cloud Mastery</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="mastery-level">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chart-line text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Strategic Leadership</h3>
+                                <p class="text-sm text-orange-700">Drive cloud transformation initiatives</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Vision & Strategy:</div>
+                                <div class="text-sm text-gray-700">Define cloud vision and transformation roadmap</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Stakeholder Management:</div>
+                                <div class="text-sm text-gray-700">Align business and technology stakeholders</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Innovation Enablement:</div>
+                                <div class="text-sm text-gray-700">Foster culture of experimentation and learning</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mastery-level">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-cogs text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Technical Excellence</h3>
+                                <p class="text-sm text-orange-700">Design enterprise-scale solutions</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Architecture Mastery:</div>
+                                <div class="text-sm text-gray-700">Design resilient, scalable multi-cloud solutions</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Automation Leadership:</div>
+                                <div class="text-sm text-gray-700">Drive Infrastructure as Code and DevOps practices</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Security Expertise:</div>
+                                <div class="text-sm text-gray-700">Implement zero-trust and compliance frameworks</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mastery-level">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Organizational Impact</h3>
+                                <p class="text-sm text-orange-700">Build high-performing cloud teams</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Team Building:</div>
+                                <div class="text-sm text-gray-700">Mentor and develop cloud architecture talent</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Knowledge Sharing:</div>
+                                <div class="text-sm text-gray-700">Establish communities of practice and learning</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Change Management:</div>
+                                <div class="text-sm text-gray-700">Drive organizational transformation and adoption</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Impact -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Your Cloud Architecture Journey Complete</h2>
+                <p class="text-lg text-gray-600 mb-12">
+                    Congratulations! You've mastered all five milestones and are ready to lead enterprise cloud transformation initiatives.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-3xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-600 mb-2">Expert Status</h3>
+                        <p class="text-gray-600">Recognized cloud architecture expert with comprehensive skills</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-dollar-sign text-3xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-green-600 mb-2">$150K+ Salary</h3>
+                        <p class="text-gray-600">Enterprise cloud architects command premium compensation</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-3xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-purple-600 mb-2">Leadership Role</h3>
+                        <p class="text-gray-600">Ready for senior leadership and strategic positions</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">Next Steps in Your Career</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold mb-4 text-purple-600">Leadership Positions</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-purple-600"></i>
+                                    <span>Chief Technology Officer (CTO)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-purple-600"></i>
+                                    <span>VP of Cloud Architecture</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-purple-600"></i>
+                                    <span>Enterprise Cloud Architect</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-purple-600"></i>
+                                    <span>Cloud Center of Excellence Lead</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold mb-4 text-blue-600">Specialization Paths</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-blue-600"></i>
+                                    <span>Multi-Cloud Strategy Expert</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-blue-600"></i>
+                                    <span>FinOps and Cost Management</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-blue-600"></i>
+                                    <span>Cloud Security Architect</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-arrow-right text-blue-600"></i>
+                                    <span>DevOps and Automation Leader</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-16 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Your Cloud Architecture Journey Begins Now</h2>
+                <p class="text-xl mb-8 text-purple-100">
+                    You've completed all five milestones and are ready to transform organizations with enterprise-grade cloud solutions.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://cloud.google.com/architecture" target="_blank" class="btn-primary bg-white text-purple-600 hover:bg-gray-100">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Start Building
+                    </a>
+                    <a href="index.html" class="btn-secondary border-white text-white hover:bg-white hover:text-purple-600">
+                        <i class="fas fa-redo mr-2"></i>
+                        Review Milestones
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                © 2024 Cloud Architecture Milestones. Designed for aspiring cloud architects.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone 1: Cloud Foundation & Migration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #06b6d4;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            height: 100%;
+            width: 20%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .resource-item {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Milestones</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-600">Progress:</span>
+                    <div class="progress-bar w-32">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-600">20%</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-16 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-semibold">MILESTONE 1</span>
+                    <span class="text-green-200">•</span>
+                    <span class="text-lg">Beginner Level</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                    Cloud Foundation
+                    <span class="block">& Migration</span>
+                </h1>
+                <p class="text-xl text-green-100 max-w-3xl mx-auto mb-8">
+                    Build your first cloud infrastructure by migrating a traditional three-tier web application to AWS. Master core services, networking, and security fundamentals.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Duration</div>
+                        <div class="font-bold">2-3 months</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Difficulty</div>
+                        <div class="font-bold">Beginner</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Prerequisites</div>
+                        <div class="font-bold">Basic IT knowledge</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Objectives -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">What You'll Learn</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-bold mb-4">AWS Core Services</h3>
+                        <p class="text-gray-600 mb-4">Master the fundamental building blocks of AWS cloud infrastructure.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-server text-blue-600"></i>
+                                <span>EC2 - Virtual servers in the cloud</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-database text-green-600"></i>
+                                <span>RDS - Managed relational databases</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-folder text-yellow-600"></i>
+                                <span>S3 - Scalable object storage</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-network-wired text-purple-600"></i>
+                                <span>VPC - Virtual private cloud networking</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-bold mb-4">Security & Networking</h3>
+                        <p class="text-gray-600 mb-4">Implement robust security practices and network architecture.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-shield-alt text-red-600"></i>
+                                <span>Security groups and NACLs</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-key text-blue-600"></i>
+                                <span>IAM roles and policies</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-lock text-green-600"></i>
+                                <span>Encryption at rest and in transit</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-eye text-purple-600"></i>
+                                <span>CloudTrail logging and monitoring</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-bold mb-4">Scalability & Performance</h3>
+                        <p class="text-gray-600 mb-4">Design systems that can scale with demand and maintain performance.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-balance-scale text-blue-600"></i>
+                                <span>Elastic Load Balancers</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-expand-arrows-alt text-green-600"></i>
+                                <span>Auto Scaling Groups</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-tachometer-alt text-yellow-600"></i>
+                                <span>CloudWatch monitoring</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-bell text-purple-600"></i>
+                                <span>SNS notifications and alerts</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-bold mb-4">Migration Strategy</h3>
+                        <p class="text-gray-600 mb-4">Learn proven strategies for migrating applications to the cloud.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-search text-blue-600"></i>
+                                <span>Application assessment and discovery</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-route text-green-600"></i>
+                                <span>Migration planning and execution</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-sync text-yellow-600"></i>
+                                <span>Zero-downtime migration techniques</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-chart-line text-purple-600"></i>
+                                <span>Performance optimization</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Phases -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Project Implementation Phases</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">1</div>
+                        <h3 class="text-lg font-bold mb-3">Assessment</h3>
+                        <p class="text-sm text-gray-600 mb-4">Analyze existing application architecture and dependencies</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Inventory applications</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Map dependencies</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Identify risks</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">2</div>
+                        <h3 class="text-lg font-bold mb-3">Design</h3>
+                        <p class="text-sm text-gray-600 mb-4">Create cloud architecture and migration strategy</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Architecture design</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Security planning</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Cost estimation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">3</div>
+                        <h3 class="text-lg font-bold mb-3">Implementation</h3>
+                        <p class="text-sm text-gray-600 mb-4">Execute migration with minimal downtime</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Infrastructure setup</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Data migration</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Application deployment</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">4</div>
+                        <h3 class="text-lg font-bold mb-3">Optimization</h3>
+                        <p class="text-sm text-gray-600 mb-4">Fine-tune performance and optimize costs</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Performance tuning</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Cost optimization</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Monitoring setup</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Technologies You'll Master</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-blue-600">Core AWS Services</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <div class="tech-item">EC2</div>
+                            <div class="tech-item">S3</div>
+                            <div class="tech-item">RDS</div>
+                            <div class="tech-item">VPC</div>
+                            <div class="tech-item">ELB</div>
+                            <div class="tech-item">Auto Scaling</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-green-600">Security & Identity</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <div class="tech-item">IAM</div>
+                            <div class="tech-item">KMS</div>
+                            <div class="tech-item">CloudTrail</div>
+                            <div class="tech-item">Security Groups</div>
+                            <div class="tech-item">NACL</div>
+                            <div class="tech-item">SSL/TLS</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-purple-600">Monitoring & Management</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <div class="tech-item">CloudWatch</div>
+                            <div class="tech-item">SNS</div>
+                            <div class="tech-item">AWS Config</div>
+                            <div class="tech-item">CloudFormation</div>
+                            <div class="tech-item">Systems Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Resources -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Learning Resources</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">AWS Documentation</h3>
+                                <p class="text-sm text-gray-600">Official guides and tutorials</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Comprehensive documentation for all AWS services with examples and best practices.</p>
+                        <a href="https://docs.aws.amazon.com/" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            Access Documentation →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">AWS Training Videos</h3>
+                                <p class="text-sm text-gray-600">Free digital training courses</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Step-by-step video tutorials covering AWS fundamentals and advanced topics.</p>
+                        <a href="https://aws.amazon.com/training/" target="_blank" class="text-green-600 hover:text-green-800 text-sm font-medium">
+                            Start Training →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-hands-helping text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Hands-on Labs</h3>
+                                <p class="text-sm text-gray-600">Interactive learning experiences</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Practice in real AWS environments with guided scenarios and challenges.</p>
+                        <a href="https://aws.amazon.com/getting-started/hands-on/" target="_blank" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                            Explore Labs →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-red-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">AWS Community</h3>
+                                <p class="text-sm text-gray-600">Forums and discussion groups</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Connect with other learners and AWS experts for support and guidance.</p>
+                        <a href="https://forums.aws.amazon.com/" target="_blank" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                            Join Community →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-certificate text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">AWS Certification</h3>
+                                <p class="text-sm text-gray-600">Validate your skills</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Prepare for AWS Certified Cloud Practitioner and Solutions Architect certifications.</p>
+                        <a href="https://aws.amazon.com/certification/" target="_blank" class="text-yellow-600 hover:text-yellow-800 text-sm font-medium">
+                            View Certifications →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-code text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Sample Projects</h3>
+                                <p class="text-sm text-gray-600">Real-world implementations</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Access complete project templates and code samples for common migration scenarios.</p>
+                        <a href="https://github.com/aws-samples" target="_blank" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                            Browse Samples →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Ready to Begin?</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Start your cloud architecture journey with this foundational milestone. Master these basics before moving to advanced topics.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://aws.amazon.com/free/" target="_blank" class="btn-primary">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Start AWS Free Tier
+                    </a>
+                    <a href="milestone2.html" class="btn-secondary">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Next: DevOps & Automation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                © 2024 Cloud Architecture Milestones. Designed for aspiring cloud architects.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

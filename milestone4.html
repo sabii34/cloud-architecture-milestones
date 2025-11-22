@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone 4: Multi-Cloud Architecture Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #06b6d4;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .cloud-provider {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .cloud-provider.aws {
+            border-color: #ff9900;
+        }
+        
+        .cloud-provider.azure {
+            border-color: #0078d4;
+        }
+        
+        .cloud-provider.gcp {
+            border-color: #4285f4;
+        }
+        
+        .cloud-provider:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+        
+        .architecture-pattern {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .architecture-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff9900, #0078d4, #4285f4);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            height: 100%;
+            width: 80%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .challenge-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #f59e0b;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Milestones</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-600">Progress:</span>
+                    <div class="progress-bar w-32">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-600">80%</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-16 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-semibold">MILESTONE 4</span>
+                    <span class="text-indigo-200">•</span>
+                    <span class="text-lg">Expert Level</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                    Multi-Cloud
+                    <span class="block">Architecture Mastery</span>
+                </h1>
+                <p class="text-xl text-indigo-100 max-w-3xl mx-auto mb-8">
+                    Design resilient multi-cloud architecture across AWS, Azure, and GCP. Implement cloud-agnostic solutions with centralized management and cost optimization.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Duration</div>
+                        <div class="font-bold">4-6 months</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Difficulty</div>
+                        <div class="font-bold">Expert</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                        <div class="text-sm opacity-80">Prerequisites</div>
+                        <div class="font-bold">AWS + DevOps + Security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cloud Providers Overview -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Master All Major Cloud Providers</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="cloud-provider aws">
+                        <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-aws text-3xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Amazon Web Services</h3>
+                        <p class="text-gray-600 mb-4">The world's most comprehensive cloud platform with 200+ services.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Market leader with 32% market share</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Broadest service portfolio</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Global infrastructure (25+ regions)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-provider azure">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-microsoft text-3xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Microsoft Azure</h3>
+                        <p class="text-gray-600 mb-4">Enterprise-focused cloud with strong hybrid capabilities.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>23% market share, rapid growth</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Excellent enterprise integration</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Strong hybrid cloud solutions</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-provider gcp">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-google text-3xl text-blue-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Google Cloud Platform</h3>
+                        <p class="text-gray-600 mb-4">Innovation leader in AI/ML and data analytics.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>11% market share, fastest growth</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Superior AI/ML capabilities</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Advanced data analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Patterns -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Multi-Cloud Architecture Patterns</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="architecture-pattern">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-route text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Cloud Brokerage Pattern</h3>
+                                <p class="text-sm text-gray-600">Intelligent workload distribution</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Implement intelligent routing and workload distribution across multiple cloud providers based on cost, performance, and compliance requirements.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Dynamic service selection</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cost optimization algorithms</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Performance-based routing</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-pattern">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Disaster Recovery Pattern</h3>
+                                <p class="text-sm text-gray-600">Cross-cloud failover mechanisms</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Design resilient disaster recovery solutions with automated failover across different cloud providers to ensure business continuity.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Automated failover mechanisms</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cross-cloud data replication</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>RTO/RPO optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-pattern">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-sync text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Data Synchronization</h3>
+                                <p class="text-sm text-gray-600">Real-time cross-cloud data sync</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Implement real-time data synchronization across multiple cloud platforms to maintain consistency and enable distributed applications.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Event-driven architecture</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Conflict resolution strategies</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Data consistency models</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-pattern">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-cogs text-indigo-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Unified Management</h3>
+                                <p class="text-sm text-gray-600">Single pane of glass</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Create centralized management and monitoring solutions that provide visibility and control across all cloud environments.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Cross-cloud monitoring</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Unified cost management</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600"></i>
+                                <span>Single authentication</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Steps -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Implementation Roadmap</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">1</div>
+                        <h3 class="text-lg font-bold mb-3">Foundation Setup</h3>
+                        <p class="text-sm text-gray-600 mb-4">Establish basic infrastructure across all three cloud providers</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">AWS Landing Zone</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Azure Subscription</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">GCP Project</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">2</div>
+                        <h3 class="text-lg font-bold mb-3">Networking</h3>
+                        <p class="text-sm text-gray-600 mb-4">Create secure cross-cloud networking and connectivity</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">VPN Connections</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Private Links</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">DNS Management</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">3</div>
+                        <h3 class="text-lg font-bold mb-3">Automation</h3>
+                        <p class="text-sm text-gray-600 mb-4">Implement Infrastructure as Code for all platforms</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Terraform Modules</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Ansible Playbooks</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">GitOps Workflow</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card text-center">
+                        <div class="step-number mx-auto mb-4">4</div>
+                        <h3 class="text-lg font-bold mb-3">Management</h3>
+                        <p class="text-sm text-gray-600 mb-4">Deploy unified monitoring and management tools</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Monitoring Stack</div>
+                            <div class="bg-green-50 text-green-700 px-2 py-1 rounded">Cost Optimization</div>
+                            <div class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Security Policies</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges & Solutions -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Multi-Cloud Challenges & Solutions</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="challenge-card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Complexity Management</h3>
+                                <p class="text-sm text-orange-700">Managing multiple platforms increases complexity</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Challenge:</div>
+                                <div class="text-sm text-gray-700">Different APIs, tools, and management interfaces across providers</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Solution:</div>
+                                <div class="text-sm text-gray-700">Implement Infrastructure as Code and unified management tools</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-red-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Cost Optimization</h3>
+                                <p class="text-sm text-orange-700">Tracking and optimizing costs across providers</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Challenge:</div>
+                                <div class="text-sm text-gray-700">Different pricing models and billing cycles</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Solution:</div>
+                                <div class="text-sm text-gray-700">Deploy unified cost management and FinOps practices</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Security Consistency</h3>
+                                <p class="text-sm text-orange-700">Maintaining security standards across platforms</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Challenge:</div>
+                                <div class="text-sm text-gray-700">Different security models and compliance requirements</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Solution:</div>
+                                <div class="text-sm text-gray-700">Implement unified security policies and centralized IAM</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-network-wired text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Data Transfer</h3>
+                                <p class="text-sm text-orange-700">Managing data movement between clouds</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Challenge:</div>
+                                <div class="text-sm text-gray-700">Latency, bandwidth, and data transfer costs</div>
+                            </div>
+                            <div class="bg-white bg-opacity-60 p-3 rounded-lg">
+                                <div class="font-semibold text-sm mb-1">Solution:</div>
+                                <div class="text-sm text-gray-700">Optimize data placement and use edge computing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Technologies -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Multi-Cloud Tools & Technologies</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-blue-600">Infrastructure as Code</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Terraform</div>
+                                <div class="text-sm text-gray-600">Cloud-agnostic IaC with provider-specific modules</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Pulumi</div>
+                                <div class="text-sm text-gray-600">Code-based infrastructure using familiar languages</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Ansible</div>
+                                <div class="text-sm text-gray-600">Configuration management and automation</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-green-600">Container Orchestration</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Kubernetes</div>
+                                <div class="text-sm text-gray-600">Container orchestration across all clouds</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">OpenShift</div>
+                                <div class="text-sm text-gray-600">Enterprise Kubernetes platform</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Rancher</div>
+                                <div class="text-sm text-gray-600">Multi-cluster Kubernetes management</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-6 text-purple-600">Management & Monitoring</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Consul</div>
+                                <div class="text-sm text-gray-600">Service mesh and service discovery</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Vault</div>
+                                <div class="text-sm text-gray-600">Secrets management across clouds</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-semibold mb-2">Prometheus</div>
+                                <div class="text-sm text-gray-600">Multi-cloud monitoring and alerting</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="py-16 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8">Master Multi-Cloud Architecture</h2>
+                <p class="text-xl mb-8 text-indigo-100">
+                    Become an expert in designing and implementing resilient, cost-effective multi-cloud solutions that drive business innovation.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://cloud.google.com/multicloud" target="_blank" class="btn-primary bg-white text-indigo-600 hover:bg-gray-100">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Explore Multi-Cloud
+                    </a>
+                    <a href="milestone5.html" class="btn-secondary border-white text-white hover:bg-white hover:text-indigo-600">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Next: Enterprise Governance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                © 2024 Cloud Architecture Milestones. Designed for aspiring cloud architects.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
